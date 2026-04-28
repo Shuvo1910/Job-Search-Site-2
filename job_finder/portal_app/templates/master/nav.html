@@ -1,0 +1,147 @@
+<!-- ===== NAVBAR START ===== -->
+
+<style>
+  .navbar-custom {
+    background: linear-gradient(90deg, #0d6efd, #6610f2);
+    padding: 14px 24px;
+  }
+
+  .navbar-brand {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff !important;
+    letter-spacing: 1px;
+  }
+
+  .nav-link-custom {
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-link-custom:hover {
+    color: #ffffff !important;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .nav-link-active {
+    background: #ffffff;
+    color: #0d6efd !important;
+    font-weight: 600;
+  }
+
+  .search-input {
+    border-radius: 20px;
+    min-width: 200px;
+  }
+
+  .search-btn {
+    border-radius: 20px;
+  }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="{% url 'home_page' %}">
+      JobFinder
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler border-0" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- MENU -->
+      <ul class="navbar-nav w-100 d-flex justify-content-center justify-content-lg-start ps-lg-5 gap-3 align-items-center">
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom {% if request.resolver_match.url_name == 'home_page' %}nav-link-active{% endif %}"
+             href="{% url 'home_page' %}">
+            Home
+          </a>
+        </li>
+
+        <!-- Browse Jobs -->
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom {% if request.resolver_match.url_name == 'job_list' %}nav-link-active{% endif %}"
+             href="{% url 'job_list' %}">
+            Browse Jobs
+          </a>
+        </li>
+
+        <!-- Applied Jobs -->
+        {% if request.user.is_authenticated and request.user.user_type == 'Seeker' %}
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom {% if request.resolver_match.url_name == 'applied_job_list' %}nav-link-active{% endif %}"
+             href="{% url 'applied_job_list' %}">
+            Applied Jobs
+          </a>
+        </li>
+        {% endif %}
+
+        <!-- Profile -->
+        {% if request.user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom {% if request.resolver_match.url_name == 'profile_page' %}nav-link-active{% endif %}"
+             href="{% url 'profile_page' %}">
+            Profile
+          </a>
+        </li>
+
+        <!-- Logout -->
+        <li class="nav-item">
+          <a class="nav-link text-warning fw-semibold"
+             href="{% url 'logout_page' %}">
+            Logout
+          </a>
+        </li>
+
+        {% else %}
+
+        <!-- Login -->
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom {% if request.resolver_match.url_name == 'login_page' %}nav-link-active{% endif %}"
+             href="{% url 'login_page' %}">
+            Login
+          </a>
+        </li>
+
+        <!-- Register -->
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom {% if request.resolver_match.url_name == 'register_page' %}nav-link-active{% endif %}"
+             href="{% url 'register_page' %}">
+            Register
+          </a>
+        </li>
+
+        {% endif %}
+
+      </ul>
+
+      <!-- SEARCH -->
+      {% if request.resolver_match.url_name == 'job_list' %}
+      <form class="d-flex ms-lg-3 mt-3 mt-lg-0" method="GET" action="{% url 'job_list' %}">
+        <input class="form-control search-input me-2"
+               type="search"
+               name="q"
+               value="{{ query }}"
+               placeholder="Search jobs...">
+        <button class="btn btn-light search-btn" type="submit">
+          Search
+        </button>
+      </form>
+      {% endif %}
+
+    </div>
+  </div>
+</nav>
+
+<!-- ===== NAVBAR END ===== -->

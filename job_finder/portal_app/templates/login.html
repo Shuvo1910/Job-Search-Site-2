@@ -1,0 +1,39 @@
+{% extends 'master/base.html' %}
+{% block content %}
+
+<div style="
+    max-width:450px;
+    margin:60px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.10);
+">
+
+    <h3 style="text-align:center; font-weight:700; margin-bottom:20px;">
+        Login Account
+    </h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div>
+            {{ form_data.as_p }}
+        </div>
+
+        <button type="submit" class="btn btn-success w-100"
+                style="border-radius:10px; font-weight:600;">
+            Login
+        </button>
+
+        <div class="text-center mt-3">
+            <a href="{% url 'register_page' %}" style="text-decoration:none;">
+                Don't have an account?
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'master/base.html' %} {% block content %}
+  <style>
+    .job-card {
+      border-radius: 14px;
+      border: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+      background: #fff;
+    }
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+    .job-desc {
+      color: #555;
+      font-size: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .salary-badge {
+      background: #198754;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+  </style> <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 style="font-weight:700;">Browse Jobs</h1>
+      {% if request.user.is_authenticated and request.user.user_type == 'Recruiter' %}
+          <a href="{% url 'job_post' %}" class="btn btn-primary">
+            + Add Job
+          </a>
+        {% endif %}
+      
+<form method="GET" class="mb-4" style="max-width:300px;">
+
+  <select name="category_id" class="form-select"
+          onchange="this.form.submit()">
+
+    <option value="">All Categories</option>
+
+    {% for x in category %}
+      <option value="{{ x.id }}"
+        {% if request.GET.category_id == x.id|stringformat:"s" %}selected{% endif %}>
+        {{ x }}
+      </option>
+    {% endfor %}
+
+  </select>
+
+</form>
+        
+    </div> <div class="row">
+      {% for job in job_data %}
+        <div class="col-md-6 mb-4">
+          <div class="card job-card h-100">
+            <div class="card-body">
+              <!-- Header --> <div class="d-flex align-items-center mb-3">
+                <img src="{{ job.posted_by.logo.url }}" style=" width:50px; height:50px; object-fit:cover; border-radius:50%; border:2px solid #eee; margin-right:12px; " /> <div>
+                  <h5 class="mb-0 fw-bold">{{ job.title }}</h5> <small class="text-muted">{{ job.posted_by.company_name }}</small>
+                </div>
+              </div> <!-- Description --> <p class="job-desc">{{ job.job_description }}</p> <!-- Bottom Row --> <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="salary-badge">${{ job.salary }}</span> <div>
+                  {% if request.user.user_type == 'Recruiter' %}
+                    <a href="{% url 'edit_job' job.id %}" class="btn btn-sm btn-outline-primary">Edit</a> <a href="{% url 'candidate_list' job.id %}" class="btn btn-sm btn-outline-dark">Candidates</a> <a href="{% url 'delete_job' job.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                  {% else %}
+                    <a href="#" class="btn btn-sm btn-outline-primary">Details</a> <a href="{% url 'apply_job' job.id %}" class="btn btn-sm btn-primary">Apply</a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

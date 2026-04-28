@@ -1,0 +1,57 @@
+{% extends 'master/base.html' %}
+{% block content %}
+
+<h2 style="margin-bottom:20px; font-weight:600;">Candidate List</h2>
+
+<div style="
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+">
+
+<table class="table table-hover align-middle">
+
+    <thead style="background:#0d6efd; color:white;">
+        <tr>
+            <th>SL</th>
+            <th>Name</th>
+            <th>Resume</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for data in candidate_data %}
+        <tr>
+
+            <td style="font-weight:500;">
+                {{ forloop.counter }}
+            </td>
+
+            <td style="font-weight:500;">
+                {{ data.applied_by.seeker.display_name }}
+            </td>
+
+            <td>
+                {% if data.resume %}
+                    <a href="{{ data.resume.url }}" class="btn btn-sm btn-success" target="_blank">
+                        View Resume
+                    </a>
+                {% else %}
+                    <span class="text-muted">No Resume</span>
+                {% endif %}
+            </td>
+            <td>{{data.applied_at}}</td>
+
+        </tr>
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

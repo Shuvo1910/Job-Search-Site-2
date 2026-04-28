@@ -1,0 +1,57 @@
+{% extends 'master/base.html' %}
+{% block content %}
+
+<style>
+  .hero-section {
+    height: 90vh;
+    background: url('media/job_photo.jpg')
+                no-repeat center center/cover;
+    position: relative;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: white;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: #ddd;
+    margin-top: 10px;
+  }
+</style>
+
+<div class="hero-section">
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">Find Your Dream Job</h1>
+    <p class="hero-subtitle">Discover opportunities that match your skills and passion</p>
+  </div>
+
+</div>
+
+{% endblock %}
