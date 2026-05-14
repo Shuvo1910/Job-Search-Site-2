@@ -10,6 +10,8 @@ def home_page(request):
     return render(request, 'home.html')
 
 def register_page(request):
+    if request.user.is_authenticated:
+        return redirect('home_page')
     if request.method == 'POST':
         form_data = RegisterForm(request.POST)
         if form_data.is_valid():
@@ -23,6 +25,8 @@ def register_page(request):
     return render(request, 'register.html', context)
 
 def login_page(request):
+    if request.user.is_authenticated:
+        return redirect('home_page')
     if request.method == 'POST':
         form_data = LoginForm(request, request.POST)
         if form_data.is_valid():
